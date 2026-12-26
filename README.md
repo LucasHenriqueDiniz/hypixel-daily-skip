@@ -1,87 +1,33 @@
 # Hypixel Daily Skip
 
-Chrome extension (Manifest V3) for the Hypixel daily reward flow.
+**[Add it to Chrome](https://chromewebstore.google.com/detail/hypixel-daily-skip/aclmfccneoegionmphhfjhcfngjfakgn)** · Claims your daily reward on Hypixel without the wait. It presses **Skip** as soon as the button shows up and turns the three cards over, so you only choose one.
 
-- Auto-clicks the `Skip` button when available
-- Auto-hovers reward cards to reveal results
-- Simple popup toggles for each automation
-- UI language selector (`en`, `pt-BR`, `es`, `fr`, `de`, `auto`)
+<table>
+  <tr>
+    <td width="68%"><a href="https://www.youtube.com/watch?v=THPDR4GgqZk"><img src=".github/video.webp" alt="The daily reward page of Hypixel, with three cards face down. Click to watch the video" width="100%" /></a></td>
+    <td><img src=".github/popup.webp" alt="The window of the extension: a switch for the whole extension, one for each automation, and the language" width="100%" /></td>
+  </tr>
+</table>
 
-## Demo Video
+[Watch it working](https://www.youtube.com/watch?v=THPDR4GgqZk) on YouTube.
 
-https://www.youtube.com/watch?v=THPDR4GgqZk
+Each automation has its own switch, and the extension speaks English, Portuguese, Spanish, French and German. It only runs on `https://rewards.hypixel.net/claim-reward/`, and collects nothing. The only thing it asks the internet is whether GitHub has a newer version.
 
-## Target URL
+## Installing it without the store
 
-The extension runs only on:
+1. Download `load-unpacked.zip` from the [releases](https://github.com/LucasHenriqueDiniz/hypixel-daily-skip/releases) and extract it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder.
 
-- `https://rewards.hypixel.net/claim-reward/*`
-
-## Quick Start
+## Changing it
 
 ```bash
 npm install
 npm run typecheck
-npm run build
+npm run build            # then load this folder in chrome://extensions
+npm run package:zip      # the zip for the store
 ```
 
-## Commands
+What happens on the page is in `src/content/main.ts`, and the text of each language in `_locales/`. Every push to `main` makes a new `load-unpacked.zip`.
 
-- `npm run build` -> bundles scripts to `dist/`
-- `npm run prepare:local` -> creates `load-unpacked/` ready for Chrome local load
-- `npm run package:zip` -> creates `release/hypixel-daily-skip-v<version>.zip` and `upload.zip`
-
-## Auto Release Build
-
-The workflow `.github/workflows/build-artifacts.yml` runs automatically on every push to `main`.
-
-It builds the extension and updates a GitHub prerelease named **Latest Local Unpacked Build** with:
-
-- `load-unpacked.zip`
-
-This file is ready for local installation in Chrome.
-
-## Install Guides
-
-<details>
-  <summary><strong>Install from GitHub Releases (recommended)</strong></summary>
-
-1. Open the repository `Releases` page
-2. Download `load-unpacked.zip` from **Latest Local Unpacked Build**
-3. Extract the zip to any local folder
-4. Open `chrome://extensions`
-5. Enable `Developer mode`
-6. Click `Load unpacked`
-7. Select the extracted folder
-
-</details>
-
-<details>
-  <summary><strong>Build and install locally (manual)</strong></summary>
-
-1. Run:
-
-```bash
-npm run prepare:local
-```
-
-2. Open `chrome://extensions`
-3. Enable `Developer mode`
-4. Click `Load unpacked`
-5. Select the `load-unpacked/` folder
-
-</details>
-
-## Project Structure
-
-- `manifest.json`
-- `popup.html`
-- `options.html`
-- `src/content/main.ts`
-- `src/popup/popup.ts`
-- `src/options/options.ts`
-- `src/lib/*`
-- `_locales/*`
-- `assets/icons/*`
-- `scripts/prepare-local.ps1`
-- `scripts/package-release.ps1`
+This extension has no connection with Hypixel.
